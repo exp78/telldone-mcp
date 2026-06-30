@@ -1,6 +1,6 @@
 {
   "name": "telldone-mcp",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "mcpName": "io.github.exp78/telldone",
   "description": "TellDone MCP Server - voice-first planning for AI tools",
   "homepage": "https://telldone.app",
@@ -14,11 +14,14 @@
     "name": "telldone",
     "displayName": "TellDone",
     "description": "Voice-first planning - access your notes, tasks, events and reports from AI tools",
-    "url": "https://api.telldone.app/mcp/user/mcp",
+    "url": "https://api.telldone.app/mcp/user",
     "transport": "streamable-http",
     "authentication": {
-      "type": "bearer",
-      "instructions": "Get your token at app.telldone.app -> Settings -> AI Agents (MCP)"
+      "type": "oauth2",
+      "authorizationUrl": "https://api.telldone.app/oauth/authorize",
+      "tokenUrl": "https://api.telldone.app/oauth/token",
+      "scopes": ["notes:read", "notes:write", "tasks:read", "tasks:write", "events:read", "events:write", "reports:read", "tags:read", "tags:write", "profile:read", "offline_access"],
+      "instructions": "One-click OAuth via the connector URL, or a bearer token from app.telldone.app -> Settings -> AI Agents (MCP)."
     },
     "tools": 20,
     "categories": ["productivity", "planning", "tasks", "notes", "calendar"]

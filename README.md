@@ -1,6 +1,6 @@
 # TellDone MCP Server
 
-Connect your [TellDone](https://telldone.app) voice notes, tasks, events, and reports to AI tools like Claude Code, Cursor, Windsurf, Codex, and any MCP-compatible client.
+Connect your [TellDone](https://telldone.app) voice notes, tasks, events, and reports to **Claude** (Desktop, claude.ai, and Code), Cursor, Windsurf, Codex, and any MCP-compatible client — with **one-click OAuth** (browser sign-in, no token to copy) or a bearer token.
 
 TellDone is a voice-first planning app. Dictate your thoughts, and AI automatically creates structured notes, tasks, events, and daily productivity reports.
 
@@ -10,11 +10,31 @@ Voice recording is available on **iOS** and **Apple Watch**. Android coming soon
 
 ## Quick Start
 
-### 1. Get Your Token
+Connect in one of two ways: **one-click OAuth** (recommended — browser sign-in, nothing to copy) or a **bearer token** (works with every MCP client).
 
-Sign up at [app.telldone.app](https://app.telldone.app), then go to **Settings > AI Agents (MCP)** and click **Enable**.
+### Option A — One-click OAuth · Claude Desktop, claude.ai, Claude Code
 
-### 2. Connect
+Add TellDone as a connector, sign in to your account in the browser, and approve. Access tokens are short-lived, scope-limited, and revocable any time in Settings — there's nothing to copy or store.
+
+**Claude Desktop & claude.ai** — in **Settings**, open **Connectors**, choose **Add custom connector**, and paste:
+
+```
+https://api.telldone.app/mcp/user
+```
+
+Click **Connect**, sign in to TellDone, and approve the access. No manual app registration — TellDone supports Client ID Metadata Documents, so Claude registers itself automatically.
+
+**Claude Code**
+```bash
+claude mcp add --transport http telldone https://api.telldone.app/mcp/user
+```
+Then run `/mcp` and choose **telldone → Authenticate** to open the TellDone consent page in your browser — sign in and approve once. (CLI v2.1.186+: `claude mcp login telldone` does the same from the shell.)
+
+> Any MCP client that supports OAuth 2.1 discovery (RFC 9728 + RFC 8414) connects the same way.
+
+### Option B — Bearer token · Cursor, Windsurf, Codex, or any client
+
+First get a token: sign up at [app.telldone.app](https://app.telldone.app), open **Settings → AI Agents (MCP)**, and click **Enable**. Then add the server with your token:
 
 **Claude Code**
 ```bash
@@ -63,7 +83,7 @@ claude mcp add telldone --transport http \
 **OpenClaw**
 Settings > MCP Servers > Add > Name: `TellDone`, URL: `https://api.telldone.app/mcp/user/mcp`, Auth: `Bearer YOUR_TOKEN`
 
-### 3. Start Using
+### Start Using
 
 Ask your AI tool things like:
 
@@ -372,11 +392,25 @@ Pro and Ultra have the same MCP tools. Ultra has higher quotas (unlimited notes,
 
 ## Authentication
 
-Every request requires a Bearer token in the `Authorization` header. Tokens are generated in the web app settings.
+TellDone supports two ways to connect — pick one.
 
-- **Regenerate**: Settings > AI Agents > Regenerate (old token revoked instantly)
-- **Disable**: Settings > AI Agents > Disable (token deleted)
-- **Rate limit**: 5 requests/second
+### OAuth 2.1 (recommended)
+
+One-click browser sign-in, nothing to copy or store. Standards-compliant: OAuth 2.1 with PKCE (S256), authorization-server + protected-resource discovery (RFC 8414 / RFC 9728), audience-bound access tokens (RFC 8707), rotating refresh tokens, and Client ID Metadata Documents (so Claude Desktop / claude.ai connect with no manual registration). Access is **scoped** — you approve exactly what the app may do on the consent screen, and read-only vs read & write follows your plan. Revoke any time in **Settings → AI Agents** or by disabling MCP.
+
+- **Connector URL**: `https://api.telldone.app/mcp/user`
+- **Discovery**: `https://api.telldone.app/.well-known/oauth-protected-resource`
+- **Scopes**: `notes:read` · `notes:write` · `tasks:read` · `tasks:write` · `events:read` · `events:write` · `reports:read` · `tags:read` · `tags:write` · `profile:read` · `offline_access`
+
+### Bearer token
+
+For clients without OAuth. Generate a long-lived token in the web app — **Settings → AI Agents (MCP) → Enable** — and send it as `Authorization: Bearer <token>`.
+
+- **Endpoint URL**: `https://api.telldone.app/mcp/user/mcp`
+- **Regenerate**: Settings → AI Agents → Regenerate (old token revoked instantly)
+- **Disable**: Settings → AI Agents → Disable (token deleted)
+
+**Rate limit (both):** 5 requests/second.
 
 ## Transport
 

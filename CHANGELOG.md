@@ -2,6 +2,24 @@
 
 All notable changes to the TellDone MCP Server integration surface.
 
+## 1.3.0 — 2026-06-30
+
+### Added
+
+- **One-click OAuth 2.1 connect.** TellDone now supports browser-based OAuth alongside bearer tokens — add the connector URL `https://api.telldone.app/mcp/user`, sign in, and approve. Nothing to copy or store.
+  - Standards: OAuth 2.1 with PKCE (S256), protected-resource + authorization-server discovery (RFC 9728 / RFC 8414), audience-bound access tokens (RFC 8707), rotating refresh tokens, and Client ID Metadata Documents (Claude Desktop / claude.ai self-register — no manual registration step).
+  - Scoped access: `notes:read` `notes:write` `tasks:read` `tasks:write` `events:read` `events:write` `reports:read` `tags:read` `tags:write` `profile:read` `offline_access`. Read-only vs read & write follows the user's plan; tokens are revocable in **Settings → AI Agents**.
+  - `README.md` — Quick Start restructured into **Option A (OAuth)** + **Option B (bearer)**; Claude Desktop / claude.ai connect instructions added; Authentication section documents both paths.
+  - `mcp.json` / `package.json` — `authentication` advertises `oauth2` (authorize / token / registration URLs + scopes); connector URL set to the OAuth resource `https://api.telldone.app/mcp/user`.
+
+### Backward compatibility
+
+Fully backward-compatible. The bearer-token path (`https://api.telldone.app/mcp/user/mcp` + `Authorization: Bearer …`) is unchanged — all existing clients keep working. OAuth is an additional, recommended option.
+
+> Registry sync: the public MCP registry entry (`server.json`) + npm package stay at 1.2.0 until the next `mcp-publish`; this entry documents the server-side OAuth surface (already live) + the connect docs.
+
+---
+
 ## 1.2.0 — 2026-04-23
 
 ### Added
