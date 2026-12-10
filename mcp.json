@@ -1,7 +1,7 @@
 {
   "name": "telldone",
   "displayName": "TellDone",
-  "description": "Voice-first planning — access your notes, tasks, events and reports from AI tools",
+  "description": "Voice-first planning: access your notes, tasks, events and reports from AI tools",
   "url": "https://api.telldone.app/mcp/user",
   "transport": "streamable-http",
   "authentication": {
@@ -12,9 +12,9 @@
     "protectedResourceMetadata": "https://api.telldone.app/.well-known/oauth-protected-resource",
     "scopes": ["notes:read", "notes:write", "tasks:read", "tasks:write", "events:read", "events:write", "reports:read", "tags:read", "tags:write", "profile:read", "offline_access"],
     "pkce": "S256",
-    "instructions": "One-click OAuth: add the connector URL and sign in — no token to copy. Bearer alternative: a token from app.telldone.app -> Settings -> AI Agents (MCP)."
+    "instructions": "One-click OAuth: add the connector URL and sign in, no token to copy. Bearer alternative: a token from app.telldone.app -> Settings -> AI Agents (MCP)."
   },
-  "tools": 20,
+  "tools": 27,
   "categories": ["productivity", "planning", "tasks", "notes", "calendar"],
   "website": "https://telldone.app",
   "repository": "https://github.com/exp78/telldone-mcp",

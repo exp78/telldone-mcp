@@ -16,7 +16,13 @@ All notable changes to the TellDone MCP Server integration surface.
 
 Fully backward-compatible. The bearer-token path (`https://api.telldone.app/mcp/user/mcp` + `Authorization: Bearer …`) is unchanged — all existing clients keep working. OAuth is an additional, recommended option.
 
-> Registry sync: the public MCP registry entry (`server.json`) + npm package stay at 1.2.0 until the next `mcp-publish`; this entry documents the server-side OAuth surface (already live) + the connect docs.
+### Updated 2026-12-10, before publishing 1.3.0
+
+- `README.md`: all 27 tools (10 read, 17 write) documented from the server's own tool descriptions, including the change history, undo, restore and tag tools added since 1.2.0. `search` is now the app's search (tags, an event's place, exact titles first, archived items left out). `delete_note` keeps the note's tasks and events; `restore_entity` brings deleted items back. Plans table: Free and Basic read only (Free 100 tool calls a day), Pro and Ultra read & write. Errors are documented as `isError` (JSON or plain text), datetimes in both forms the tools give, `metadata` as a JSON string, tag tools keyed by name. Rate limits, the App Store link and the promo code's terms corrected; no em dashes.
+- `server.json`: version 1.3.0 for the server and the npm package; the description counts 27 tools.
+- `mcp.json`: `tools` 27.
+
+> Registry sync: `server.json` and the npm package move to 1.3.0 with this publish.
 
 ---
 
